@@ -1,0 +1,169 @@
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (LAPTOP, TABLET, MOBILE)
+   ========================================================================== */
+
+.gn-mobile-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 30px;
+}
+
+.hamburger-line {
+    display: block;
+    width: 16px;
+    height: 1.5px;
+    background-color: #1d1d1f;
+    transition: transform 0.3s ease;
+}
+
+.gn-mobile-toggle.active .line-top {
+    transform: translateY(3.25px) rotate(45deg);
+}
+
+.gn-mobile-toggle.active .line-bottom {
+    transform: translateY(-3.25px) rotate(-45deg);
+}
+
+/* Mobile Fullscreen Drawer */
+.mobile-menu-drawer {
+    position: fixed;
+    top: var(--apple-nav-height);
+    left: 0;
+    width: 100%;
+    height: calc(100vh - var(--apple-nav-height));
+    background: #ffffff;
+    z-index: 9995;
+    padding: 32px 44px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-16px);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow-y: auto;
+}
+
+.mobile-menu-drawer.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.mobile-menu-list li {
+    margin-bottom: 16px;
+}
+
+.mobile-nav-link {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--apple-text-primary);
+    display: block;
+}
+
+/* Tablet & Laptop (<= 991px) */
+@media (max-width: 991px) {
+    .hero-section {
+        height: 600px;
+    }
+
+    .hero-headline {
+        font-size: 44px;
+    }
+
+    .hero-subhead {
+        font-size: 22px;
+    }
+
+    .promo-headline {
+        font-size: 32px;
+    }
+
+    .promo-subhead {
+        font-size: 18px;
+    }
+
+    .footer-directory {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Mobile (<= 833px) */
+@media (max-width: 833px) {
+    .gn-menu-item {
+        display: none;
+    }
+
+    .gn-mobile-toggle {
+        display: flex;
+    }
+
+    .hero-section {
+        height: 520px;
+    }
+
+    .hero-headline {
+        font-size: 34px;
+    }
+
+    .hero-subhead {
+        font-size: 19px;
+    }
+
+    .promo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .promo-card {
+        height: 500px;
+    }
+
+    .tv-carousel-wrapper {
+        height: 400px;
+    }
+
+    .tv-slide {
+        padding: 24px;
+    }
+
+    .tv-slide-info h4 {
+        font-size: 26px;
+    }
+
+    .footer-directory {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .footer-group {
+        border-bottom: 1px solid #d2d2d7;
+        margin-bottom: 0;
+        padding: 12px 0;
+    }
+
+    .footer-col-heading {
+        margin-bottom: 0;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .footer-col-heading::after {
+        content: "+";
+        font-size: 16px;
+        font-weight: 400;
+    }
+
+    .footer-group.expanded .footer-col-heading::after {
+        content: "−";
+    }
+
+    .footer-group ul {
+        display: none;
+        padding-top: 10px;
+    }
+
+    .footer-group.expanded ul {
+        display: block;
+    }
+}

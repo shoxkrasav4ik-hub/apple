@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apple</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 170'><path fill='%23000' d='M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.06-7.88-9.21-16.84-12.46-26.89-3.25-10.04-4.88-19.64-4.88-28.79 0-10.82 2.71-19.91 8.14-27.27 5.42-7.36 12.24-11.16 20.46-11.4 4.12 0 8.87 1.24 14.24 3.72 5.37 2.48 8.83 3.76 10.38 3.84 1.23 0 5.08-1.48 11.55-4.44 6.47-2.96 11.94-4.22 16.41-3.79 12.39 1.01 21.72 5.91 27.99 14.71-11.09 6.72-16.54 15.96-16.36 27.71.17 9.25 3.63 16.95 10.38 23.1 4.65 4.35 10.22 7.15 16.71 8.4-.94 2.86-1.96 5.66-3.07 8.4zM119.22 31.91c0 7.36-2.69 14.23-8.06 20.61-6.47 7.56-14.31 11.94-22.84 11.26-.15-.94-.23-1.96-.23-3.06 0-7.07 3.07-14.63 8.53-20.84 2.74-3.15 6.22-5.77 10.44-7.86 4.22-2.09 8.21-3.25 11.97-3.48.13 1.15.19 2.27.19 3.37z'/></svg>">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./animation.css">
+    <link rel="stylesheet" href="./responsive.css">
+</head>
+<body>
+
+    <!-- Page Preloader -->
+    <div id="apple-preloader" class="apple-preloader">
+        <div class="preloader-logo">
+            <svg viewBox="0 0 170 170" width="44" height="44" fill="#1d1d1f">
+                <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.06-7.88-9.21-16.84-12.46-26.89-3.25-10.04-4.88-19.64-4.88-28.79 0-10.82 2.71-19.91 8.14-27.27 5.42-7.36 12.24-11.16 20.46-11.4 4.12 0 8.87 1.24 14.24 3.72 5.37 2.48 8.83 3.76 10.38 3.84 1.23 0 5.08-1.48 11.55-4.44 6.47-2.96 11.94-4.22 16.41-3.79 12.39 1.01 21.72 5.91 27.99 14.71-11.09 6.72-16.54 15.96-16.36 27.71.17 9.25 3.63 16.95 10.38 23.1 4.65 4.35 10.22 7.15 16.71 8.4-.94 2.86-1.96 5.66-3.07 8.4zM119.22 31.91c0 7.36-2.69 14.23-8.06 20.61-6.47 7.56-14.31 11.94-22.84 11.26-.15-.94-.23-1.96-.23-3.06 0-7.07 3.07-14.63 8.53-20.84 2.74-3.15 6.22-5.77 10.44-7.86 4.22-2.09 8.21-3.25 11.97-3.48.13 1.15.19 2.27.19 3.37z"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Global Blur Curtain for Mega Menu / Search / Bag -->
+    <div id="global-curtain" class="global-curtain"></div>
+
+    <!-- Apple Global Navigation Bar -->
+    <header id="globalnav" class="globalnav">
+        <div class="gn-content">
+            <ul class="gn-list">
+                <!-- Apple Logo -->
+                <li class="gn-item gn-apple">
+                    <a href="#top" class="gn-link" aria-label="Apple">
+                        <svg height="44" viewBox="0 0 14 44" width="14" xmlns="http://www.w3.org/2000/svg">
+                            <path d="m13.0729 17.6825a3.61 3.61 0 0 0 -1.7248 3.0365 3.5132 3.5132 0 0 0 2.1379 3.2223 8.394 8.394 0 0 1 -1.0948 2.2618c-.6816.9812-1.3943 1.9623-2.4787 1.9623s-1.3633-.63-2.613-.63c-1.2187 0-1.6525.6507-2.644.6507s-1.6834-.9089-2.4787-2.0243a9.7842 9.7842 0 0 1 -1.6628-5.2776c0-3.0984 2.014-4.7405 3.9969-4.7405 1.0535 0 1.9314.6919 2.5924.6919.63 0 1.6112-.7333 2.8092-.7333a3.7579 3.7579 0 0 1 3.1604 1.5802zm-3.7284-2.8918a3.5615 3.5615 0 0 0 .8469-2.22 1.5353 1.5353 0 0 0 -.031-.32 3.5686 3.5686 0 0 0 -2.3445 1.2084 3.4629 3.4629 0 0 0 -.8779 2.1585 1.419 1.419 0 0 0 .031.2892 1.19 1.19 0 0 0 .2169.0207 3.0935 3.0935 0 0 0 2.1586-1.1368z"></path>
+                        </svg>
+                    </a>
+                </li>
+
+                <!-- Desktop Navigation Items -->
+                <li class="gn-item gn-menu-item" data-menu="store"><a href="#store-section" class="gn-link">Store</a></li>
+                <li class="gn-item gn-menu-item" data-menu="mac"><a href="#macbook-hero" class="gn-link">Mac</a></li>
+                <li class="gn-item gn-menu-item" data-menu="ipad"><a href="#ipad-hero" class="gn-link">iPad</a></li>
+                <li class="gn-item gn-menu-item" data-menu="iphone"><a href="#iphone16pro-hero" class="gn-link">iPhone</a></li>
+                <li class="gn-item gn-menu-item" data-menu="watch"><a href="#watch-hero" class="gn-link">Watch</a></li>
+                <li class="gn-item gn-menu-item" data-menu="vision"><a href="#vision-hero" class="gn-link">Vision</a></li>
+                <li class="gn-item gn-menu-item" data-menu="airpods"><a href="#airpods-hero" class="gn-link">AirPods</a></li>
+                <li class="gn-item gn-menu-item" data-menu="tvhome"><a href="#tvhome-card" class="gn-link">TV &amp; Home</a></li>
+                <li class="gn-item gn-menu-item" data-menu="entertainment"><a href="#entertainment-card" class="gn-link">Entertainment</a></li>
+                <li class="gn-item gn-menu-item" data-menu="accessories"><a href="#accessories-card" class="gn-link">Accessories</a></li>
+                <li class="gn-item gn-menu-item" data-menu="support"><a href="#footer-section" class="gn-link">Support</a></li>
+
+                <!-- Right Icons: Search, Bag, Mobile Hamburger -->
+                <li class="gn-item gn-actions">
+                    <button id="gn-search-btn" class="gn-icon-btn" aria-label="Search apple.com">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15px" height="44px" viewBox="0 0 15 44">
+                            <path d="M14.298,27.202l-3.87-3.87c0.701-0.929,1.122-2.081,1.122-3.332c0-3.06-2.489-5.55-5.55-5.55c-3.06,0-5.55,2.49-5.55,5.55 c0,3.061,2.49,5.55,5.55,5.55c1.251,0,2.403-0.421,3.332-1.122l3.87,3.87c0.151,0.151,0.35,0.228,0.548,0.228 s0.396-0.076,0.548-0.228C14.601,27.995,14.601,27.505,14.298,27.202z M1.55,20c0-2.454,1.997-4.45,4.45-4.45 c2.454,0,4.45,1.997,4.45,4.45S8.454,24.45,6,24.45C3.546,24.45,1.55,22.454,1.55,20z"></path>
+                        </svg>
+                    </button>
+
+                    <button id="gn-bag-btn" class="gn-icon-btn gn-bag-btn" aria-label="Shopping Bag">
+                        <svg height="44" viewBox="0 0 14 44" width="14" xmlns="http://www.w3.org/2000/svg">
+                            <path d="m11.3535 16.0283h-1.0205a3.4229 3.4229 0 0 0 -3.333-2.9648 3.4229 3.4229 0 0 0 -3.333 2.9648h-1.02a2.1184 2.1184 0 0 0 -2.117 2.1162v7.7155a2.1186 2.1186 0 0 0 2.1162 2.1162h8.707a2.1186 2.1186 0 0 0 2.1168-2.1162v-7.7155a2.1184 2.1184 0 0 0 -2.1165-2.1162zm-4.3535-1.8652a2.3169 2.3169 0 0 1 2.2222 1.8652h-4.4444a2.3169 2.3169 0 0 1 2.2222-1.8652zm5.37 11.6969a1.0182 1.0182 0 0 1 -1.0166 1.0171h-8.7069a1.0182 1.0182 0 0 1 -1.0165-1.0171v-7.7155a1.0178 1.0178 0 0 1 1.0166-1.0166h8.707a1.0178 1.0178 0 0 1 1.0164 1.0166z"></path>
+                        </svg>
+                        <span id="bag-badge" class="bag-badge">0</span>
+                    </button>
+
+                    <button id="gn-mobile-toggle" class="gn-icon-btn gn-mobile-toggle" aria-label="Menu">
+                        <span class="hamburger-line line-top"></span>
+                        <span class="hamburger-line line-bottom"></span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Flyout Mega-Menu Panel -->
+        <div id="gn-flyout" class="gn-flyout">
+            <div class="gn-flyout-inner container">
+                <div id="flyout-dynamic-content" class="row g-4"></div>
+            </div>
+        </div>
+
+        <!-- Search Dropdown Panel -->
+        <div id="gn-search-panel" class="gn-flyout gn-search-panel">
+            <div class="gn-flyout-inner container">
+                <div class="search-input-wrapper">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#86868b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" id="apple-search-input" placeholder="Search apple.com" autocomplete="off">
+                    <button id="clear-search-btn" class="clear-search-btn" aria-label="Clear search">&times;</button>
+                </div>
+                <div class="search-quick-links">
+                    <p class="flyout-col-title">Quick Links</p>
+                    <ul id="search-results-list" class="search-results-list">
+                        <li><a href="#iphone16pro-hero" class="search-link"><span>&rarr;</span> Find a Store</a></li>
+                        <li><a href="#iphone16pro-hero" class="search-link"><span>&rarr;</span> iPhone 16 Pro</a></li>
+                        <li><a href="#macbook-hero" class="search-link"><span>&rarr;</span> MacBook Pro M4</a></li>
+                        <li><a href="#airpods-hero" class="search-link"><span>&rarr;</span> AirPods Pro 2</a></li>
+                        <li><a href="#vision-hero" class="search-link"><span>&rarr;</span> Apple Vision Pro</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shopping Bag Dropdown Panel -->
+        <div id="gn-bag-panel" class="gn-flyout gn-bag-panel">
+            <div class="gn-flyout-inner container">
+                <div id="bag-items-container">
+                    <h3 class="bag-title">Your Bag is empty.</h3>
+                    <p class="bag-subtitle">Sign in to see if you have any saved items, or explore our latest products below.</p>
+                </div>
+                <div id="bag-summary-footer" class="bag-summary-footer d-none">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="bag-total-label">Total</span>
+                        <span id="bag-total-price" class="bag-total-price">$0.00</span>
+                    </div>
+                    <button id="checkout-btn" class="apple-btn apple-btn-primary w-100">Check Out</button>
+                </div>
+                <div class="bag-profile-links mt-4">
+                    <p class="flyout-col-title">My Profile</p>
+                    <ul>
+                        <li><a href="#store-section">Orders</a></li>
+                        <li><a href="#store-section">Your Saves</a></li>
+                        <li><a href="#store-section">Account</a></li>
+                        <li><a href="#store-section">Sign in</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Fullscreen Drawer -->
+    <div id="mobile-menu-drawer" class="mobile-menu-drawer">
+        <ul class="mobile-menu-list">
+            <li><a href="#store-section" class="mobile-nav-link">Store</a></li>
+            <li><a href="#macbook-hero" class="mobile-nav-link">Mac</a></li>
+            <li><a href="#ipad-hero" class="mobile-nav-link">iPad</a></li>
+            <li><a href="#iphone16pro-hero" class="mobile-nav-link">iPhone</a></li>
+            <li><a href="#watch-hero" class="mobile-nav-link">Watch</a></li>
+            <li><a href="#vision-hero" class="mobile-nav-link">Vision</a></li>
+            <li><a href="#airpods-hero" class="mobile-nav-link">AirPods</a></li>
+            <li><a href="#tvhome-card" class="mobile-nav-link">TV &amp; Home</a></li>
+            <li><a href="#entertainment-card" class="mobile-nav-link">Entertainment</a></li>
+            <li><a href="#accessories-card" class="mobile-nav-link">Accessories</a></li>
+            <li><a href="#footer-section" class="mobile-nav-link">Support</a></li>
+        </ul>
+    </div>
+
+    <!-- Trade-In Promo Ribbon -->
+    <div id="top" class="promo-ribbon">
+        <p>Get $180–$650 in credit when you trade in iPhone 12 or higher. <a href="#iphone16pro-hero" class="ribbon-link">Shop iPhone &rsaquo;</a></p>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- HERO 1: iPhone 16 Pro (Dark Titanium Theme) -->
+        <section id="iphone16pro-hero" class="hero-section hero-dark">
+            <div class="hero-copy reveal-up">
+                <h1 class="hero-headline">iPhone 16 Pro</h1>
+                <p class="hero-subhead">Hello, Apple Intelligence.</p>
+                <div class="hero-cta-group">
+                    <button class="apple-btn apple-btn-primary open-modal-btn" data-product="iPhone 16 Pro">Learn more</button>
+                    <button class="apple-btn apple-btn-outline-light add-to-bag-btn" data-name="iPhone 16 Pro (256GB - Desert Titanium)" data-price="1099">Buy</button>
+                </div>
+            </div>
+            <div class="hero-media parallax-media">
+                <img src="https://www.apple.com/newsroom/images/2024/09/apple-debuts-iphone-16-pro-and-iphone-16-pro-max/article/Apple-iPhone-16-Pro-finish-lineup-240909_big.jpg.large.jpg" alt="iPhone 16 Pro in four titanium finishes" loading="eager" fetchpriority="high">
+            </div>
+        </section>
+
+        <!-- HERO 2: iPhone 16 (Ultramarine / Light Gradient Theme) -->
+        <section id="iphone16-hero" class="hero-section hero-ultramarine">
+            <div class="hero-copy reveal-up">
+                <h2 class="hero-headline text-white">iPhone 16</h2>
+                <p class="hero-subhead text-white">Built for Apple Intelligence.</p>
+                <div class="hero-cta-group">
+                    <button class="apple-btn apple-btn-white open-modal-btn" data-product="iPhone 16">Learn more</button>
+                    <button class="apple-btn apple-btn-outline-white add-to-bag-btn" data-name="iPhone 16 (128GB - Ultramarine)" data-price="799">Buy</button>
+                </div>
+            </div>
+            <div class="hero-media parallax-media">
+                <img src="https://images.unsplash.com/photo-1726828537956-61ae115d7d7a?auto=format&fit=crop&w=1800&q=85" alt="iPhone 16 Ultramarine" loading="lazy">
+            </div>
+        </section>
+
+        <!-- HERO 3: MacBook Pro M4 (Space Black Theme) -->
+        <section id="macbook-hero" class="hero-section hero-dark">
+            <div class="hero-copy reveal-up">
+                <h2 class="hero-headline">MacBook Pro</h2>
+                <p class="hero-subhead">A work of smart. Supercharged by M4, M4 Pro, and M4 Max.</p>
+                <div class="hero-cta-group">
+                    <button class="apple-btn apple-btn-primary open-modal-btn" data-product="MacBook Pro">Learn more</button>
+                    <button class="apple-btn apple-btn-outline-light add-to-bag-btn" data-name="MacBook Pro 14-inch (M4 Pro)" data-price="1999">Buy</button>
+                </div>
+            </div>
+            <div class="hero-media parallax-media">
+                <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1800&q=85" alt="MacBook Pro Space Black" loading="lazy">
+            </div>
+        </section>
+
+        <!-- PROMO GRID (2-Column Bento Style Modules) -->
+        <section id="store-section" class="promo-grid-section">
+            <div class="promo-grid">
+                <!-- Card 1: Apple Watch Series 10 -->
+                <article id="watch-hero" class="promo-card promo-light reveal-up">
+                    <div class="promo-copy">
+                        <div class="apple-series-badge">
+                            <svg viewBox="0 0 14 17" width="16" height="20" fill="#1d1d1f"><path d="m13.0729 5.6825a3.61 3.61 0 0 0 -1.7248 3.0365 3.5132 3.5132 0 0 0 2.1379 3.2223 8.394 8.394 0 0 1 -1.0948 2.2618c-.6816.9812-1.3943 1.9623-2.4787 1.9623s-1.3633-.63-2.613-.63c-1.2187 0-1.6525.6507-2.644.6507s-1.6834-.9089-2.4787-2.0243a9.7842 9.7842 0 0 1 -1.6628-5.2776c0-3.0984 2.014-4.7405 3.9969-4.7405 1.0535 0 1.9314.6919 2.5924.6919.63 0 1.6112-.7333 2.8092-.7333a3.7579 3.7579 0 0 1 3.1604 1.5802zm-3.7284-2.8918a3.5615 3.5615 0 0 0 .8469-2.22 1.5353 1.5353 0 0 0 -.031-.32 3.5686 3.5686 0 0 0 -2.3445 1.2084 3.4629 3.4629 0 0 0 -.8779 2.1585 1.419 1.419 0 0 0 .031.2892 1.19 1.19 0 0 0 .2169.0207 3.0935 3.0935 0 0 0 2.1586-1.1368z"/></svg>
+                            <span>WATCH</span>
+                        </div>
+                        <p class="series-tag">SERIES 10</p>
+                        <p class="promo-subhead">Thinstant classic.</p>
+                        <div class="hero-cta-group">
+                            <button class="apple-btn apple-btn-primary apple-btn-sm open-modal-btn" data-product="Apple Watch Series 10">Learn more</button>
+                            <button class="apple-btn apple-btn-outline-dark apple-btn-sm add-to-bag-btn" data-name="Apple Watch Series 10 (46mm Jet Black)" data-price="429">Buy</button>
+                        </div>
+                    </div>
+                    <div class="promo-media">
+                        <img src="https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?auto=format&fit=crop&w=1200&q=85" alt="Apple Watch Series 10" loading="lazy">
+                    </div>
+                </article>
+
+                <!-- Card 2: iPad Pro -->
+                <article id="ipad-hero" class="promo-card promo-dark reveal-up">
+                    <div class="promo-copy">
+                        <h3 class="promo-headline">iPad Pro</h3>
+                        <p class="promo-subhead">Unbelievably thin. Incredibly powerful.</p>
+                        <div class="hero-cta-group">
+                            <button class="apple-btn apple-btn-primary apple-btn-sm open-modal-btn" data-product="iPad Pro">Learn more</button>
+                            <button class="apple-btn apple-btn-outline-light apple-btn-sm add-to-bag-btn" data-name="iPad Pro 13-inch (M4)" data-price="1299">Buy</button>
+                        </div>
+                    </div>
+                    <div class="promo-media">
+                        <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=1200&q=85" alt="iPad Pro M4" loading="lazy">
+                    </div>
+                </article>
+
+                <!-- Card 3: AirPods Pro 2 -->
+                <article id="airpods-hero" class="promo-card promo-dark reveal-up">
+                    <div class="promo-copy">
+                        <h3 class="promo-headline">AirPods Pro 2</h3>
+                        <p class="promo-subhead">Hearing Aid and Hearing Test features available now.</p>
+                        <div class="hero-cta-group">
+                            <button class="apple-btn apple-btn-primary apple-btn-sm open-modal-btn" data-product="AirPods Pro 2">Learn more</button>
+                            <button class="apple-btn apple-btn-outline-light apple-btn-sm add-to-bag-btn" data-name="AirPods Pro 2 (USB-C)" data-price="249">Buy</button>
+                        </div>
+                    </div>
+                    <div class="promo-media">
+                        <img src="https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=1200&q=85" alt="AirPods Pro 2" loading="lazy">
+                    </div>
+                </article>
+
+                <!-- Card 4: Apple Vision Pro -->
+                <article id="vision-hero" class="promo-card promo-light promo-bottom-copy reveal-up">
+                    <div class="promo-media">
+                        <img src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?auto=format&fit=crop&w=1200&q=85" alt="Apple Vision Pro" loading="lazy">
+                    </div>
+                    <div class="promo-copy overlay-bottom">
+                        <h3 class="promo-headline">Vision Pro</h3>
+                        <p class="promo-subhead">Welcome to the era of spatial computing.</p>
+                        <div class="hero-cta-group">
+                            <button class="apple-btn apple-btn-primary apple-btn-sm open-modal-btn" data-product="Apple Vision Pro">Learn more</button>
+                            <button class="apple-btn apple-btn-outline-dark apple-btn-sm add-to-bag-btn" data-name="Apple Vision Pro (256GB)" data-price="3499">Buy</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 5: MacBook Air -->
+                <article id="tvhome-card" class="promo-card promo-light reveal-up">
+                    <div class="promo-copy">
+                        <h3 class="promo-headline">MacBook Air</h3>
+                        <p class="promo-subhead">Lean. Mean. M3 machine.</p>
+                        <div class="hero-cta-group">
+                            <button class="apple-btn apple-btn-primary apple-btn-sm open-modal-btn" data-product="MacBook Air">Learn more</button>
+                            <button class="apple-btn apple-btn-outline-dark apple-btn-sm add-to-bag-btn" data-name="MacBook Air 13-inch (M3)" data-price="1099">Buy</button>
+                        </div>
+                    </div>
+                    <div class="promo-media">
+                        <img src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=1200&q=85" alt="MacBook Air" loading="lazy">
+                    </div>
+                </article>
+
+                <!-- Card 6: Apple Trade In -->
+                <article id="accessories-card" class="promo-card promo-light reveal-up">
+                    <div class="promo-copy">
+                        <h3 class="promo-headline">Trade In</h3>
+                        <p class="promo-subhead">Get $180–$650 in credit when you trade in iPhone 12 or higher.</p>
+                        <div class="hero-cta-group">
+                            <button class="apple-btn apple-btn-primary apple-btn-sm open-modal-btn" data-product="Apple Trade In">Get your estimate</button>
+                        </div>
+                    </div>
+                    <div class="promo-media">
+                        <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=1200&q=85" alt="Apple Trade In" loading="lazy">
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- APPLE TV+ ENTERTAINMENT CAROUSEL -->
+        <section id="entertainment-card" class="tv-carousel-section reveal-up">
+            <div class="tv-carousel-wrapper">
+                <div id="tv-slides-track" class="tv-slides-track">
+                    <div class="tv-slide active" style="background-image: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.1) 60%), url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1600&q=85');">
+                        <div class="tv-slide-info">
+                            <span class="tv-badge">Apple TV+</span>
+                            <h4>Severance — Season 2</h4>
+                            <p>Thriller &bull; Work-life balance takes a chilling new turn.</p>
+                            <button class="apple-btn apple-btn-white apple-btn-sm open-modal-btn" data-product="Apple TV+">Stream now</button>
+                        </div>
+                    </div>
+                    <div class="tv-slide" style="background-image: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.1) 60%), url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=85');">
+                        <div class="tv-slide-info">
+                            <span class="tv-badge">Apple TV+</span>
+                            <h4>Foundation</h4>
+                            <p>Sci-Fi &bull; Every empire falls. Witness the rise of a new galaxy.</p>
+                            <button class="apple-btn apple-btn-white apple-btn-sm open-modal-btn" data-product="Apple TV+">Stream now</button>
+                        </div>
+                    </div>
+                    <div class="tv-slide" style="background-image: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.1) 60%), url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=85');">
+                        <div class="tv-slide-info">
+                            <span class="tv-badge">Apple TV+</span>
+                            <h4>Silo</h4>
+                            <p>Drama &bull; The truth behind the outside world will surface.</p>
+                            <button class="apple-btn apple-btn-white apple-btn-sm open-modal-btn" data-product="Apple TV+">Stream now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="tv-dots">
+                    <button class="tv-dot active" data-index="0" aria-label="Slide 1"></button>
+                    <button class="tv-dot" data-index="1" aria-label="Slide 2"></button>
+                    <button class="tv-dot" data-index="2" aria-label="Slide 3"></button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- APPLE GLOBAL FOOTER -->
+    <footer id="footer-section" class="apple-footer">
+        <div class="footer-container">
+            <!-- Legal Footnotes -->
+            <section class="footer-footnotes">
+                <p>1. Trade-in values will vary based on the condition, year, and configuration of your eligible trade-in device. Not all devices are eligible for credit. You must be at least 18 years old to be eligible to trade in for credit or for an Apple Gift Card.</p>
+                <p>2. Apple Intelligence is available in beta on all iPhone 16 models, iPhone 15 Pro, iPhone 15 Pro Max, iPad mini (A17 Pro), and iPad and Mac models with M1 and later, with Siri and device language set to English.</p>
+                <p>A subscription is required for Apple TV+, Apple Arcade, and Apple Fitness+.</p>
+            </section>
+
+            <!-- 5-Column Directory -->
+            <nav class="footer-directory" aria-label="Apple Directory">
+                <div class="footer-col">
+                    <div class="footer-group">
+                        <h3 class="footer-col-heading">Shop and Learn</h3>
+                        <ul>
+                            <li><a href="#store-section">Store</a></li>
+                            <li><a href="#macbook-hero">Mac</a></li>
+                            <li><a href="#ipad-hero">iPad</a></li>
+                            <li><a href="#iphone16pro-hero">iPhone</a></li>
+                            <li><a href="#watch-hero">Watch</a></li>
+                            <li><a href="#vision-hero">Vision</a></li>
+                            <li><a href="#airpods-hero">AirPods</a></li>
+                            <li><a href="#tvhome-card">TV &amp; Home</a></li>
+                            <li><a href="#accessories-card">AirTag</a></li>
+                            <li><a href="#accessories-card">Accessories</a></li>
+                            <li><a href="#store-section">Gift Cards</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-group">
+                        <h3 class="footer-col-heading">Apple Wallet</h3>
+                        <ul>
+                            <li><a href="#store-section">Wallet</a></li>
+                            <li><a href="#store-section">Apple Card</a></li>
+                            <li><a href="#store-section">Apple Pay</a></li>
+                            <li><a href="#store-section">Apple Cash</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <div class="footer-group">
+                        <h3 class="footer-col-heading">Account</h3>
+                        <ul>
+                            <li><a href="#store-section">Manage Your Apple Account</a></li>
+                            <li><a href="#store-section">Apple Store Account</a></li>
+                            <li><a href="#store-section">iCloud.com</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-group">
+                        <h3 class="footer-col-heading">Entertainment</h3>
+                        <ul>
+                            <li><a href="#entertainment-card">Apple One</a></li>
+                            <li><a href="#entertainment-card">Apple TV+</a></li>
+                            <li><a href="#entertainment-card">Apple Music</a></li>
+                            <li><a href="#entertainment-card">Apple Arcade</a></li>
+                            <li><a href="#entertainment-card">Apple Fitness+</a></li>
+                            <li><a href="#entertainment-card">Apple News+</a></li>
+                            <li><a href="#entertainment-card">Apple Podcasts</a></li>
+                            <li><a href="#entertainment-card">Apple Books</a></li>
+                            <li><a href="#entertainment-card">App Store</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <div class="footer-group">
+                        <h3 class="footer-col-heading">Apple Store</h3>
+                        <ul>
+                            <li><a href="#store-section">Find a Store</a></li>
+                            <li><a href="#store-section">Genius Bar</a></li>
+                            <li><a href="#store-section">Today at Apple</a></li>
+                            <li><a href="#store-section">Group Reservations</a></li>
+                            <li><a href="#store-section">Apple Camp</a></li>
+                            <li><a href="#store-section">Apple Store App</a></li>
+                            <li><a href="#store-section">Certified Refurbished</a></li>
+                            <li><a href="#accessories-card">Apple Trade In</a></li>
+                            <li><a href="#store-section">Financing</a></li>
+                            <li><a href="#store-section">Carrier Deals at Apple</a></li>
+                            <li><a href="#store-section">Order Status</a></li>
+                            <li><a href="#store-section">Shopping Help</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <div class="footer-group">
+                        <h3 class="footer-col-heading">For Business</h3>
+                        <ul>
+                            <li><a href="#macbook-hero">Apple and Business</a></li>
+                            <li><a href="#macbook-hero">Shop for Business</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-group">
+                        <h3 class="footer-col-heading">For Education</h3>
+                        <ul>
+                            <li><a href="#ipad-hero">Apple and Education</a></li>
+                            <li><a href="#ipad-hero">Shop for K-12</a></li>
+                            <li><a href="#ipad-hero">Shop for College</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-group">
+                        <h3 class="footer-col-heading">For Healthcare</h3>
+                        <ul>
+                            <li><a href="#watch-hero">Apple in Healthcare</a></li>
+                            <li><a href="#watch-hero">Mac in Healthcare</a></li>
+                            <li><a href="#watch-hero">Health on Apple Watch</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <div class="footer-group">
+                        <h3 class="footer-col-heading">Apple Values</h3>
+                        <ul>
+                            <li><a href="#vision-hero">Accessibility</a></li>
+                            <li><a href="#vision-hero">Education</a></li>
+                            <li><a href="#vision-hero">Environment</a></li>
+                            <li><a href="#vision-hero">Inclusion and Diversity</a></li>
+                            <li><a href="#vision-hero">Privacy</a></li>
+                            <li><a href="#vision-hero">Racial Equity and Justice</a></li>
+                            <li><a href="#vision-hero">Supply Chain</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-group">
+                        <h3 class="footer-col-heading">About Apple</h3>
+                        <ul>
+                            <li><a href="#top">Newsroom</a></li>
+                            <li><a href="#top">Apple Leadership</a></li>
+                            <li><a href="#top">Career Opportunities</a></li>
+                            <li><a href="#top">Investors</a></li>
+                            <li><a href="#top">Ethics &amp; Compliance</a></li>
+                            <li><a href="#top">Events</a></li>
+                            <li><a href="#top">Contact Apple</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Bottom Copyright & Legal Bar -->
+            <section class="footer-bottom">
+                <p class="footer-shop-more">More ways to shop: <a href="#store-section">Find an Apple Store</a> or <a href="#store-section">other retailer</a> near you. Or call 1-800-MY-APPLE.</p>
+                <div class="footer-legal-row">
+                    <p class="copyright-text">Copyright &copy; 2026 Apple Inc. All rights reserved.</p>
+                    <ul class="legal-links">
+                        <li><a href="#footer-section">Privacy Policy</a></li>
+                        <li><a href="#footer-section">Terms of Use</a></li>
+                        <li><a href="#footer-section">Sales and Refunds</a></li>
+                        <li><a href="#footer-section">Legal</a></li>
+                        <li><a href="#footer-section">Site Map</a></li>
+                    </ul>
+                    <span class="footer-locale">United States</span>
+                </div>
+            </section>
+        </div>
+    </footer>
+
+    <!-- Interactive Product Detail Modal -->
+    <div class="modal fade" id="productDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content apple-modal-content">
+                <div class="modal-header border-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center px-4 pb-5">
+                    <span id="modal-badge" class="modal-new-badge">NEW</span>
+                    <h2 id="modal-title" class="modal-product-title mt-2">iPhone 16 Pro</h2>
+                    <p id="modal-desc" class="modal-product-desc mx-auto mt-3"></p>
+                    <ul id="modal-specs" class="modal-specs-list mx-auto mt-4 text-start"></ul>
+                    <div class="mt-4 d-flex justify-content-center gap-3">
+                        <button id="modal-buy-btn" class="apple-btn apple-btn-primary">Add to Bag</button>
+                        <button class="apple-btn apple-btn-outline-dark" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bag Toast Notification -->
+    <div id="apple-toast" class="apple-toast">Added to your Bag</div>
+
+    <!-- jQuery & Bootstrap 5 Bundle -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom Scripts -->
+    <script src="./animation.js"></script>
+    <script src="./index.js"></script>
+</body>
+</html>
